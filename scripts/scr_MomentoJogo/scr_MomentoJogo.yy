@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_MomentoJogo",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_MomentoJogo",
+  "parent":{
+    "name":"Sistemas",
+    "path":"folders/Sistemas.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

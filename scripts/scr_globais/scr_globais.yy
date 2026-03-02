@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_globais",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_globais",
+  "parent":{
+    "name":"None-Jam",
+    "path":"None-Jam.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

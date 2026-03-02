@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shader_white",
+  "name":"shader_white",
+  "parent":{
+    "name":"None-Jam",
+    "path":"None-Jam.yyp",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

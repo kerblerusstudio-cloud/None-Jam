@@ -1,0 +1,101 @@
+sistema de inventario com constructor
+sistema de dialogo com tradução, perguntas respotas, e sla mais oq
+sistema de geração de sala
+sistema de pathfinder
+
+
+Sistema geração de sala
+criar varios quadrados que vão andando por uma grid aleatoriamente
+definir o que cada sala é
+definir onde vai ficar as portas pra cada sala
+
+sala no meio, preciso gerar a sala a parti
+surface_getpixel()
+
+
+
+criar_salas = function ()
+{
+    fodasse = 0;
+    andar = false;
+    escolha = choose("D", "E", "C", "B") 
+    escolhas_possiveis = [""]
+    ultima_escolha = escolha
+    if (escolha == "D") 
+    {
+        if (!place_meeting(x + 16, y, obj_room)) andar = true //a direita ta liberada
+        if (place_meeting(x  + 16, y, obj_room)) // se nao tiver liberada, ele tenta por nos outros lados
+        {
+            fodasse = 0;
+            escolhas_possiveis = [""]
+            if (!place_meeting(x - 16,y, obj_room)) {array_push(escolhas_possiveis  ,"E");fodasse ++;}
+            if (!place_meeting(x ,y - 16, obj_room)) {array_push(escolhas_possiveis ,"C");fodasse ++;}
+            if (!place_meeting(x ,y + 16, obj_room)) {array_push(escolhas_possiveis ,"B");fodasse ++;}
+                escolha = array_get(escolhas_possiveis,irandom_range(0,fodasse))
+                andar = true
+        }
+        
+    }
+    if (escolha == "E") 
+    {
+        if (!place_meeting(x - 16, y, obj_room)) andar = true; //a esquerda ta liberada
+        if (place_meeting(x  - 16, y, obj_room)) // se nao tiver liberada, ele tenta por nos outros lados
+        {
+            fodasse = 0;
+            escolhas_possiveis = [""]
+            if (!place_meeting(x + 16,y, obj_room)) {array_push(escolhas_possiveis  ,"D");fodasse ++;}
+            if (!place_meeting(x ,y - 16, obj_room)) {array_push(escolhas_possiveis ,"C");fodasse ++;}
+            if (!place_meeting(x ,y + 16, obj_room)) {array_push(escolhas_possiveis ,"B");fodasse ++;}
+                escolha = array_get(escolhas_possiveis,irandom_range(0,fodasse))
+                andar = true
+        }
+        
+    }    
+    if (escolha == "C")
+    {
+        if (!place_meeting(x, y - 16, obj_room)) andar = true //a Cima ta liberado
+        if (place_meeting( x, y - 16, obj_room)) // se nao tiver liberada, ele tenta por nos outros lados
+        {
+            fodasse = 0;
+            escolhas_possiveis = [""]
+            if (!place_meeting(x + 16, y, obj_room)) {array_push(escolhas_possiveis ,"D");fodasse ++;}
+            if (!place_meeting(x - 16, y, obj_room)) {array_push(escolhas_possiveis ,"E");fodasse ++;}
+            if (!place_meeting(x ,y + 16, obj_room)) {array_push(escolhas_possiveis ,"B");fodasse ++;}
+                escolha = array_get(escolhas_possiveis,irandom_range(0,fodasse))
+                andar = true
+        }
+        
+    }        
+    if (escolha == "B")
+    {
+        if (!place_meeting(x, y + 16, obj_room)) andar = true //a Baixo ta liberado
+        if (place_meeting( x, y + 16, obj_room)) // se nao tiver liberada, ele tenta por nos outros lados
+        {
+            fodasse = 0;
+            escolhas_possiveis = [""]
+            if (!place_meeting(x + 16, y, obj_room)) {array_push(escolhas_possiveis ,"D");fodasse ++;}
+            if (!place_meeting(x - 16, y, obj_room)) {array_push(escolhas_possiveis ,"E");fodasse ++;}
+            if (!place_meeting(x ,y - 16, obj_room)) {array_push(escolhas_possiveis ,"C");fodasse ++;}
+                escolha = array_get(escolhas_possiveis,irandom_range(0,fodasse))
+                andar = true
+        }
+        
+    }         
+        
+    if (andar)
+    {
+        if (escolha == "D") x += tiles;
+        if (escolha == "E") x -= tiles;
+        if (escolha == "C") y -= tiles;
+        if (escolha == "B") y += tiles;
+    }
+    var _room = instance_create_layer(x,y,"Salas",obj_room)
+    _room.numero = salas_count;
+    _room.numero2 = ultima_escolha;
+    if (place_meeting(x,y, obj_limite)) room_restart();
+    salas_count += 1;
+    if (salas_count >= salas) instance_destroy();
+        if (ultima_escolha == "") room_restart();
+            if (salas_count < salas) criar_salas(); 
+                    
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_dialogo",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_dialogo",
+  "parent":{
+    "name":"Dialogo",
+    "path":"folders/Dialogo.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
